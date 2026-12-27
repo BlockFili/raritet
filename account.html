@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Личный кабинет коллекционера: мои ставки, мои лоты и избранное.">
+    <title>Личный кабинет — Раритет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="account">
+<header class="header">
+    <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="Раритет — на главную">
+            <span class="logo__mark" aria-hidden="true">Р</span>
+            <span>
+                <span class="logo__name">Раритет</span>
+                <span class="logo__sub">аукцион · каталог</span>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link" href="index.html">Главная</a>
+            <a class="nav__link" href="catalog.html">Каталог</a>
+            <a class="nav__link" href="catalog.html?type=auction">Аукционы</a>
+            <a class="nav__link" href="index.html#how">О проекте</a>
+        </nav>
+        <div class="header__actions">
+            <a class="fav-link" href="account.html#favorites" aria-label="Избранное" title="Избранное">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="fav-link__count" id="favoritesCount">0</span>
+            </a>
+            <div class="header__auth" id="headerAuth"></div>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span>Личный кабинет</span>
+        </nav>
+
+        <div class="page-head">
+            <div>
+                <h1 class="page-title">Личный кабинет</h1>
+                <p class="page-lead">Ваши ставки, выставленные лоты и избранное</p>
+            </div>
+            <a class="btn btn--gold" href="new-lot.html">Выставить лот</a>
+        </div>
+
+        <div class="account-layout">
+            <aside class="profile" id="profileCard"></aside>
+            <div>
+                <div class="account-tabs" id="accountTabs" role="tablist" aria-label="Разделы кабинета"></div>
+                <div class="account-panel" id="accountContent"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__top">
+        <div>
+            <a class="logo" href="index.html" aria-label="Раритет — на главную">
+                <span class="logo__mark" aria-hidden="true">Р</span>
+                <span>
+                    <span class="logo__name">Раритет</span>
+                    <span class="logo__sub">аукцион · каталог</span>
+                </span>
+            </a>
+            <p class="footer__text">«Раритет» — онлайн-площадка для коллекционеров: каталог предметов с историей и честные аукционы.</p>
+        </div>
+        <div class="footer__cols">
+            <div class="footer__col">
+                <h3 class="footer__col-title">Разделы</h3>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html?type=auction">Аукционы</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Коллекционеру</h3>
+                <a href="new-lot.html">Выставить лот</a>
+                <a href="account.html">Личный кабинет</a>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Помощь</h3>
+                <a href="index.html#how">Как это работает</a>
+                <a href="index.html#categories">Категории</a>
+                <a href="mailto:hello@raritet.example">Написать нам</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer__bottom">
+        <span>© 2026 «Раритет». Учебный проект.</span>
+        <span>Каталог и аукцион коллекционных предметов</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

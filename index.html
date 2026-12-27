@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Раритет — онлайн-аукцион и каталог коллекционных предметов: монеты, марки, банкноты, часы, книги.">
+    <title>Раритет — аукцион и каталог коллекционных предметов</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<header class="header">
+    <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="Раритет — на главную">
+            <span class="logo__mark" aria-hidden="true">Р</span>
+            <span>
+                <span class="logo__name">Раритет</span>
+                <span class="logo__sub">аукцион · каталог</span>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link is-active" href="index.html" aria-current="page">Главная</a>
+            <a class="nav__link" href="catalog.html">Каталог</a>
+            <a class="nav__link" href="catalog.html?type=auction">Аукционы</a>
+            <a class="nav__link" href="index.html#how">О проекте</a>
+        </nav>
+        <div class="header__actions">
+            <a class="fav-link" href="account.html#favorites" aria-label="Избранное" title="Избранное">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="fav-link__count" id="favoritesCount">0</span>
+            </a>
+            <div class="header__auth" id="headerAuth"></div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero__inner">
+            <div>
+                <p class="hero__eyebrow">Онлайн-площадка для коллекционеров</p>
+                <h1>Предметы с историей — <em>вашим коллекциям</em></h1>
+                <p class="hero__text">Монеты, марки, банкноты, часы, книги и фарфор с аукционов и частных собраний. Найдите редкость в каталоге или сделайте ставку в реальном времени.</p>
+                <div class="hero__actions">
+                    <a class="btn btn--gold" href="catalog.html">Открыть каталог</a>
+                    <a class="btn btn--light" href="catalog.html?type=auction">Активные аукционы</a>
+                </div>
+                <div class="hero__stats" id="heroStats"></div>
+            </div>
+            <div id="featuredLot"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section__head">
+                <div>
+                    <h2 class="section__title">Актуальные аукционы</h2>
+                    <p class="section__sub">Лоты, до окончания торгов по которым осталось меньше всего времени</p>
+                </div>
+                <a class="link-arrow" href="catalog.html?type=auction">Все аукционы →</a>
+            </div>
+            <div class="lots-grid" id="auctionGrid"></div>
+        </div>
+    </section>
+
+    <section class="section section--soft" id="categories">
+        <div class="container">
+            <div class="section__head">
+                <div>
+                    <h2 class="section__title">Категории</h2>
+                    <p class="section__sub">Собирайте то, что любите: от нумизматики до винтажных пластинок</p>
+                </div>
+                <a class="link-arrow" href="catalog.html">Весь каталог →</a>
+            </div>
+            <div class="cats-grid" id="categoriesGrid"></div>
+        </div>
+    </section>
+
+    <section class="section" id="how">
+        <div class="container">
+            <div class="section__head">
+                <div>
+                    <h2 class="section__title">Как это работает</h2>
+                    <p class="section__sub">Три шага от находки до нового экспоната в коллекции</p>
+                </div>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step__num">1</div>
+                    <h3 class="step__title">Найдите предмет</h3>
+                    <p class="step__text">Ищите по каталогу, категориям и цене. У каждого лота есть описание, год выпуска и состояние.</p>
+                </div>
+                <div class="step">
+                    <div class="step__num">2</div>
+                    <h3 class="step__title">Сделайте ставку</h3>
+                    <p class="step__text">Аукцион идёт в реальном времени: минимальный шаг указан на странице лота, история ставок открыта всем.</p>
+                </div>
+                <div class="step">
+                    <div class="step__num">3</div>
+                    <h3 class="step__title">Получите редкость</h3>
+                    <p class="step__text">Если ваша ставка лучшая к моменту окончания торгов — предмет ваш. Можно и просто купить лот по фиксированной цене.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer__top">
+        <div>
+            <a class="logo" href="index.html" aria-label="Раритет — на главную">
+                <span class="logo__mark" aria-hidden="true">Р</span>
+                <span>
+                    <span class="logo__name">Раритет</span>
+                    <span class="logo__sub">аукцион · каталог</span>
+                </span>
+            </a>
+            <p class="footer__text">«Раритет» — онлайн-площадка для коллекционеров: каталог предметов с историей и честные аукционы.</p>
+        </div>
+        <div class="footer__cols">
+            <div class="footer__col">
+                <h3 class="footer__col-title">Разделы</h3>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html?type=auction">Аукционы</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Коллекционеру</h3>
+                <a href="new-lot.html">Выставить лот</a>
+                <a href="account.html">Личный кабинет</a>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Помощь</h3>
+                <a href="index.html#how">Как это работает</a>
+                <a href="index.html#categories">Категории</a>
+                <a href="mailto:hello@raritet.example">Написать нам</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer__bottom">
+        <span>© 2026 «Раритет». Учебный проект.</span>
+        <span>Каталог и аукцион коллекционных предметов</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

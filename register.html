@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Регистрация коллекционера на площадке «Раритет».">
+    <title>Регистрация — Раритет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+<header class="header">
+    <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="Раритет — на главную">
+            <span class="logo__mark" aria-hidden="true">Р</span>
+            <span>
+                <span class="logo__name">Раритет</span>
+                <span class="logo__sub">аукцион · каталог</span>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link" href="index.html">Главная</a>
+            <a class="nav__link" href="catalog.html">Каталог</a>
+            <a class="nav__link" href="catalog.html?type=auction">Аукционы</a>
+            <a class="nav__link" href="index.html#how">О проекте</a>
+        </nav>
+        <div class="header__actions">
+            <div class="header__auth" id="headerAuth"></div>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <div class="container">
+        <div class="auth-split">
+            <aside class="auth-aside">
+                <a class="logo" href="index.html" aria-label="Раритет — на главную">
+                    <span class="logo__mark" aria-hidden="true">Р</span>
+                    <span>
+                        <span class="logo__name">Раритет</span>
+                        <span class="logo__sub">аукцион · каталог</span>
+                    </span>
+                </a>
+                <div>
+                    <h2 class="auth-aside__title">Создайте коллекцию мечты</h2>
+                    <p class="auth-aside__text">Участвуйте в аукционах, сохраняйте избранные лоты и выставляйте собственные предметы на продажу.</p>
+                </div>
+                <p class="auth-aside__text">© 2026 «Раритет»</p>
+            </aside>
+
+            <div class="auth-form-wrap">
+                <h1 class="auth-form__title">Регистрация</h1>
+                <p class="auth-form__lead">Заполните форму — и вы в клубе коллекционеров</p>
+
+                <div class="form-alert form-alert--error" id="registerAlert" role="alert"></div>
+
+                <form id="registerForm" novalidate>
+                    <div class="field">
+                        <label class="field__label" for="regFullName">Имя и фамилия</label>
+                        <input class="field__input" id="regFullName" name="fullName" type="text" autocomplete="name" placeholder="Иван Петров" required>
+                        <p class="field__error" id="errRegFullName"></p>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="regLogin">Логин</label>
+                        <input class="field__input" id="regLogin" name="login" type="text" autocomplete="username" placeholder="collector" required>
+                        <p class="field__error" id="errRegLogin"></p>
+                        <p class="field__hint">Латинские буквы и цифры, не менее 4 символов</p>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="regEmail">Электронная почта</label>
+                        <input class="field__input" id="regEmail" name="email" type="email" autocomplete="email" placeholder="name@example.ru" required>
+                        <p class="field__error" id="errRegEmail"></p>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="field__label" for="regPassword">Пароль</label>
+                            <input class="field__input" id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="Минимум 6 символов" required>
+                            <p class="field__error" id="errRegPassword"></p>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="regPassword2">Повторите пароль</label>
+                            <input class="field__input" id="regPassword2" name="password2" type="password" autocomplete="new-password" placeholder="Ещё раз" required>
+                            <p class="field__error" id="errRegPassword2"></p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="checkbox">
+                            <input id="regAgree" type="checkbox" required>
+                            <span>Согласен с правилами площадки и обработкой персональных данных</span>
+                        </label>
+                        <p class="field__error" id="errRegAgree"></p>
+                    </div>
+
+                    <button class="btn btn--block" type="submit">Создать аккаунт</button>
+
+                    <p class="auth-form__footer">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__top">
+        <div>
+            <a class="logo" href="index.html" aria-label="Раритет — на главную">
+                <span class="logo__mark" aria-hidden="true">Р</span>
+                <span>
+                    <span class="logo__name">Раритет</span>
+                    <span class="logo__sub">аукцион · каталог</span>
+                </span>
+            </a>
+            <p class="footer__text">«Раритет» — онлайн-площадка для коллекционеров: каталог предметов с историей и честные аукционы.</p>
+        </div>
+        <div class="footer__cols">
+            <div class="footer__col">
+                <h3 class="footer__col-title">Разделы</h3>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html?type=auction">Аукционы</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Коллекционеру</h3>
+                <a href="new-lot.html">Выставить лот</a>
+                <a href="account.html">Личный кабинет</a>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Помощь</h3>
+                <a href="index.html#how">Как это работает</a>
+                <a href="index.html#categories">Категории</a>
+                <a href="mailto:hello@raritet.example">Написать нам</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer__bottom">
+        <span>© 2026 «Раритет». Учебный проект.</span>
+        <span>Каталог и аукцион коллекционных предметов</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

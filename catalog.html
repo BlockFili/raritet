@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог коллекционных предметов: монеты, марки, банкноты, часы, книги, пластинки, фигурки. Поиск, фильтры и сортировка.">
+    <title>Каталог — Раритет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="catalog">
+<header class="header">
+    <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="Раритет — на главную">
+            <span class="logo__mark" aria-hidden="true">Р</span>
+            <span>
+                <span class="logo__name">Раритет</span>
+                <span class="logo__sub">аукцион · каталог</span>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link" href="index.html">Главная</a>
+            <a class="nav__link is-active" href="catalog.html" aria-current="page">Каталог</a>
+            <a class="nav__link" href="catalog.html?type=auction">Аукционы</a>
+            <a class="nav__link" href="index.html#how">О проекте</a>
+        </nav>
+        <div class="header__actions">
+            <a class="fav-link" href="account.html#favorites" aria-label="Избранное" title="Избранное">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="fav-link__count" id="favoritesCount">0</span>
+            </a>
+            <div class="header__auth" id="headerAuth"></div>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span>Каталог</span>
+        </nav>
+
+        <div class="page-head">
+            <div>
+                <h1 class="page-title">Каталог предметов</h1>
+                <p class="page-lead">Найдите редкость по категории, цене или ключевому слову</p>
+            </div>
+            <a class="btn btn--gold" href="new-lot.html">Выставить лот на продажу</a>
+        </div>
+
+        <div class="catalog">
+            <aside class="filters" aria-label="Фильтры каталога">
+                <h2 class="filters__title">Фильтры</h2>
+                <form id="catalogFilters" novalidate>
+                    <div class="filters__group">
+                        <span class="filters__label">Категории</span>
+                        <div id="categoryFilters"></div>
+                    </div>
+
+                    <div class="filters__group">
+                        <label class="filters__label" for="filterCondition">Состояние</label>
+                        <select class="select" id="filterCondition" style="width: 100%">
+                            <option value="">Любое</option>
+                            <option value="Отличное">Отличное</option>
+                            <option value="Хорошее">Хорошее</option>
+                            <option value="Как новое">Как новое</option>
+                            <option value="Рабочие">Рабочие</option>
+                        </select>
+                    </div>
+
+                    <div class="filters__group">
+                        <span class="filters__label">Цена, ₽</span>
+                        <div class="price-range">
+                            <input id="filterPriceMin" type="number" min="0" step="100" placeholder="от" aria-label="Цена от">
+                            <span>—</span>
+                            <input id="filterPriceMax" type="number" min="0" step="100" placeholder="до" aria-label="Цена до">
+                        </div>
+                    </div>
+
+                    <div class="filters__actions">
+                        <button class="btn btn--sm" type="submit">Применить</button>
+                        <button class="btn btn--sm btn--ghost" type="button" id="filtersReset">Сбросить</button>
+                    </div>
+                </form>
+            </aside>
+
+            <div>
+                <div class="chips" id="typeChips" role="tablist" aria-label="Тип продажи">
+                    <button class="chip is-active" type="button" data-type="">Все лоты</button>
+                    <button class="chip" type="button" data-type="auction">Аукционы</button>
+                    <button class="chip" type="button" data-type="buy">Фиксированная цена</button>
+                </div>
+
+                <div class="catalog__toolbar">
+                    <label class="search-box">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M21 21l-4.35-4.35"/></svg>
+                        <input id="catalogSearch" type="search" placeholder="Поиск по названию или описанию" aria-label="Поиск по каталогу">
+                    </label>
+                    <select class="select" id="catalogSort" aria-label="Сортировка">
+                        <option value="popular">По популярности</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                        <option value="ending">Скоро окончится</option>
+                        <option value="title">Название А–Я</option>
+                    </select>
+                </div>
+
+                <p class="catalog__meta" id="catalogMeta"></p>
+                <div class="lots-grid" id="catalogGrid"></div>
+                <div class="load-more" id="loadMoreWrap" hidden>
+                    <button class="btn btn--ghost" id="loadMore" type="button">Показать ещё</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__top">
+        <div>
+            <a class="logo" href="index.html" aria-label="Раритет — на главную">
+                <span class="logo__mark" aria-hidden="true">Р</span>
+                <span>
+                    <span class="logo__name">Раритет</span>
+                    <span class="logo__sub">аукцион · каталог</span>
+                </span>
+            </a>
+            <p class="footer__text">«Раритет» — онлайн-площадка для коллекционеров: каталог предметов с историей и честные аукционы.</p>
+        </div>
+        <div class="footer__cols">
+            <div class="footer__col">
+                <h3 class="footer__col-title">Разделы</h3>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html?type=auction">Аукционы</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Коллекционеру</h3>
+                <a href="new-lot.html">Выставить лот</a>
+                <a href="account.html">Личный кабинет</a>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Помощь</h3>
+                <a href="index.html#how">Как это работает</a>
+                <a href="index.html#categories">Категории</a>
+                <a href="mailto:hello@raritet.example">Написать нам</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer__bottom">
+        <span>© 2026 «Раритет». Учебный проект.</span>
+        <span>Каталог и аукцион коллекционных предметов</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

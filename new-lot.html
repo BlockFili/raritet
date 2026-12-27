@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Выставить коллекционный лот на аукцион или продажу по фиксированной цене.">
+    <title>Выставить лот — Раритет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="new-lot">
+<header class="header">
+    <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="Раритет — на главную">
+            <span class="logo__mark" aria-hidden="true">Р</span>
+            <span>
+                <span class="logo__name">Раритет</span>
+                <span class="logo__sub">аукцион · каталог</span>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link" href="index.html">Главная</a>
+            <a class="nav__link" href="catalog.html">Каталог</a>
+            <a class="nav__link" href="catalog.html?type=auction">Аукционы</a>
+            <a class="nav__link" href="index.html#how">О проекте</a>
+        </nav>
+        <div class="header__actions">
+            <a class="fav-link" href="account.html#favorites" aria-label="Избранное" title="Избранное">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="fav-link__count" id="favoritesCount">0</span>
+            </a>
+            <div class="header__auth" id="headerAuth"></div>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <a href="catalog.html">Каталог</a>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span>Выставить лот</span>
+        </nav>
+
+        <div class="page-head">
+            <div>
+                <h1 class="page-title">Выставить лот</h1>
+                <p class="page-lead">Расскажите о предмете и выберите формат продажи — аукцион или фиксированная цена</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-alert form-alert--error" id="newLotAlert" role="alert"></div>
+            <form id="newLotForm" novalidate>
+                <div class="field">
+                    <label class="field__label" for="lotTitle">Название лота</label>
+                    <input class="field__input" id="lotTitle" name="title" type="text" placeholder="Например, «Монета 1 рубль 1899 года»" required>
+                    <p class="field__error" id="errLotTitle"></p>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label class="field__label" for="lotCategory">Категория</label>
+                        <select class="field__select" id="lotCategory" name="category" required></select>
+                        <p class="field__error" id="errLotCategory"></p>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="lotCondition">Состояние</label>
+                        <select class="field__select" id="lotCondition" name="condition" required>
+                            <option value="">Выберите</option>
+                            <option value="Отличное">Отличное</option>
+                            <option value="Хорошее">Хорошее</option>
+                            <option value="Как новое">Как новое</option>
+                            <option value="Рабочие">Рабочие</option>
+                        </select>
+                        <p class="field__error" id="errLotCondition"></p>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label class="field__label" for="lotYear">Год выпуска</label>
+                        <input class="field__input" id="lotYear" name="year" type="number" min="1500" max="2026" placeholder="1899" required>
+                        <p class="field__error" id="errLotYear"></p>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="lotSeller">Продавец</label>
+                        <input class="field__input" id="lotSeller" name="seller" type="text" disabled>
+                        <p class="field__hint">Заполнится автоматически из профиля</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="lotDescription">Описание</label>
+                    <textarea class="field__textarea" id="lotDescription" name="description" placeholder="История предмета, особенности, сохранность…" required></textarea>
+                    <p class="field__error" id="errLotDescription"></p>
+                </div>
+
+                <div class="field">
+                    <span class="field__label">Тип продажи</span>
+                    <div class="radio-row" id="lotTypeRow">
+                        <label class="radio-card is-checked">
+                            <input type="radio" name="lotType" value="auction" checked>
+                            <span>Аукцион</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="lotType" value="buy">
+                            <span>Фиксированная цена</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label class="field__label" for="lotPrice" id="lotPriceLabel">Стартовая цена, ₽</label>
+                        <input class="field__input" id="lotPrice" name="price" type="number" min="1" step="1" placeholder="5000" required>
+                        <p class="field__error" id="errLotPrice"></p>
+                    </div>
+                    <div class="field" id="stepField">
+                        <label class="field__label" for="lotStep">Шаг ставки, ₽</label>
+                        <input class="field__input" id="lotStep" name="step" type="number" min="1" step="1" value="100">
+                        <p class="field__error" id="errLotStep"></p>
+                    </div>
+                </div>
+
+                <div class="field" id="durationField">
+                    <label class="field__label" for="lotDuration">Длительность аукциона</label>
+                    <select class="field__select" id="lotDuration" name="duration">
+                        <option value="1">1 час</option>
+                        <option value="3">3 часа</option>
+                        <option value="6" selected>6 часов</option>
+                        <option value="24">24 часа</option>
+                        <option value="72">3 дня</option>
+                    </select>
+                </div>
+
+                <div class="form-card__actions">
+                    <button class="btn btn--gold" type="submit">Опубликовать лот</button>
+                    <a class="btn btn--ghost" href="catalog.html">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__top">
+        <div>
+            <a class="logo" href="index.html" aria-label="Раритет — на главную">
+                <span class="logo__mark" aria-hidden="true">Р</span>
+                <span>
+                    <span class="logo__name">Раритет</span>
+                    <span class="logo__sub">аукцион · каталог</span>
+                </span>
+            </a>
+            <p class="footer__text">«Раритет» — онлайн-площадка для коллекционеров: каталог предметов с историей и честные аукционы.</p>
+        </div>
+        <div class="footer__cols">
+            <div class="footer__col">
+                <h3 class="footer__col-title">Разделы</h3>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html?type=auction">Аукционы</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Коллекционеру</h3>
+                <a href="new-lot.html">Выставить лот</a>
+                <a href="account.html">Личный кабинет</a>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__col-title">Помощь</h3>
+                <a href="index.html#how">Как это работает</a>
+                <a href="index.html#categories">Категории</a>
+                <a href="mailto:hello@raritet.example">Написать нам</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer__bottom">
+        <span>© 2026 «Раритет». Учебный проект.</span>
+        <span>Каталог и аукцион коллекционных предметов</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

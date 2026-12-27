@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8efe6"/><stop offset="1" stop-color="#bccdb9"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2d98f"/><stop offset="0.5" stop-color="#c9a24d"/><stop offset="1" stop-color="#9d7a34"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#efe4d2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#spot)"/>
+  <circle cx="700" cy="90" r="150" fill="#ffffff" opacity="0.14"/>
+  <circle cx="80" cy="540" r="120" fill="#ffffff" opacity="0.12"/>
+  
+    <rect x="100" y="150" width="600" height="290" rx="16" fill="url(#paper)" stroke="#3f6a54" stroke-width="5"/>
+    <rect x="124" y="174" width="552" height="242" rx="10" fill="none" stroke="#3f6a54" stroke-width="2.5" opacity="0.7"/>
+    <ellipse cx="240" cy="295" rx="72" ry="92" fill="#3f6a54" opacity="0.7" stroke="#3f6a54" stroke-width="3"/>
+    <circle cx="240" cy="272" r="26" fill="#3f6a54" opacity="0.55"/>
+    <path d="M240 300 C204 300 190 336 190 372 L290 372 C290 336 276 300 240 300 Z" fill="#3f6a54" opacity="0.55"/>
+    <text x="520" y="350" font-family="Georgia, serif" font-size="140" font-weight="bold" fill="#3f6a54" text-anchor="middle">500</text>
+    <text x="520" y="210" font-family="Georgia, serif" font-size="22" fill="#3f6a54" text-anchor="middle" letter-spacing="4">ГОСУДАРСТВЕННЫЙ БАНК</text>
+  <text x="400" y="562" font-family="Georgia, serif" font-size="22" fill="#3f6a54" text-anchor="middle" letter-spacing="5">БАНКНОТА · ГОСУДАРСТВЕННЫЙ БАНК</text>
+</svg>
